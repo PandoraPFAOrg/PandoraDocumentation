@@ -1,11 +1,11 @@
-Tutorial
-========
+LArSoft Tutorial
+================
 
 Every year, the Pandora Team runs part of the UK LArTPC Software and Analysis Workshop. There will be a full introduction and tutorial slides on there. The 2026 workshop can be found `here <https://indico.ph.ed.ac.uk/event/434/sessions/684/#20261027>`_.
 
-This page will cover the basics which would allow you to make your own Pandora edits/algorithms for your own analysis as needed. 
+This page will cover the basics which would allow you to make your own Pandora edits/algorithms for your own analysis as needed. Examples are SBND based, but equivalent files should exist as standard for other experiments.
 
-Generally, Pandora is run as part of the reco2 reconstruction stage, or consolidated reco ( reco1 + reco2). Thus, you will need an input at either the reco1 or detsim stage ready. Reco2 is the higher level reconstruction, which does things like particle creation. 
+Generally, Pandora is run as part of the reco2 reconstruction stage, or consolidated reco (reco1 + reco2). Thus, you will need an input at either the reco1 or detsim stage ready. Reco2 is the higher level reconstruction, which does things like particle creation. 
 
 Basic Config Edits
 ------------------
@@ -27,7 +27,7 @@ You can then make your own fcl file to change the Pandora steering to be whateve
     physics.producers.pandora.ShouldRunCosmicRecoOption: false
     physics.producers.pandora.ShouldRunNeutrinoRecoOption: true
 
-Running this then allows you to make basic configuration edits to Pandora within reco2:
+It is a good idea to give it a new, unique name so files don't get confused. Running this then allows you to make basic configuration edits to Pandora within reco2:
 
 .. code-block::
 
@@ -42,7 +42,7 @@ By running the fhicl-dump above, you should have seen that Pandora is controlled
 .. code-block::
    physics.producers.pandora.ConfigFile: "PandoraSettings_Master_SBND_MyVersion.xml"
 
-Normally the Pandora xml settings live in various places, which you can git clone down to make your own copy. A copy of most of them can be found in `LArReco <https://github.com/PandoraPFAOrg/LArReco/tree/master>`_ / settings.
+Normally the Pandora xml settings live in various places, which you can git clone down to make your own copy. A copy of most of them can be found in `LArReco <https://github.com/PandoraPFAOrg/LArReco/tree/master>`_ / settings. It is worth noting that the :code:`PandoraSettings` files are also modular, so Master will link to Neutrino/Cosmic/Slicing settings and further changes can be made within those.
 
 In these you can edit which algorithms run and in what order. For example, if you wanted to see exactly which algorithms were running you could set :code:`ShouldDisplayAlgorithmInfo` in the Global Settings to true.
 
@@ -56,7 +56,7 @@ In these you can edit which algorithms run and in what order. For example, if yo
 New Algorithms
 --------------
 
-You want to put these in `LArContent <https://github.com/PandoraPFAOrg/LArContent>`_.
+You want to put these in `LArContent <https://github.com/PandoraPFAOrg/LArContent>`_. If you want to add new algorithms, you will need to setup your own local LArSoft build, following the instructions for your experiment. An example of that for SBND can be found `here <https://indico.ph.ed.ac.uk/event/434/contributions/4782/attachments/2253/3501/LArSoft_settingup_vers1.pdf>`_
 
 In :code:`larpandoracontent/larpandoracontent`, you must choose where to put your algorithm. Beware: if you choose to make your own folder, make sure it is added to the :code:`LArContent.cc` file. 
 
@@ -235,9 +235,9 @@ Once you have created your new algorithm, you can then add it to your Pandora Se
 
 .. code-block::
 
-   <algorithm type = "LArCutClusterCharacterisation">
-        <InputClusterListNames>ClustersU ClustersV ClustersW</InputClusterListNames>
-        <OverwriteExistingId>true</OverwriteExistingId>
+   <algorithm type = "LArVertexMonitoringAlgorithm">
+        <Visualise>true</Visualise>
+        <WriteFile>false</WriteFile>
    </algorithm>
 
 with the algorithm name at the top and the settings switches you defined in the algorithm in the middle. Then build, and run with your custom fcl and xml and you should see your new alg!
