@@ -10,15 +10,27 @@ Generally, Pandora is run as part of the reco2 reconstruction stage, or consolid
 Basic Config Edits
 ------------------
 
-Each stage is controlled via fcl files. They can :code:`#include` other fcl files to steer different parts of the reconstruction. You can see everything that is set by a particular fcl by using fhicl-dump:
+Each stage is controlled via fcl files. They can :code:`#include` other fcl files to steer different parts of the reconstruction. You can see everything that is set by a particular fcl by using fhicl-dump, and by using less over that full output you can find the pandora-based parts:
 
 .. code-block::
 
     $ fhicl-dump standard_reco2_sbnd.fcl | less -p "pandora:"
 
-So this command shows you how Pandora is being steered from the standard reco2 fcl of SBND. 
+    pandora: {
+         ...
+         ConfigFile: "PandoraSettings_Master_SBND.xml"
+         ShouldRunAllHitsCosmicReco: true
+         ShouldRunCosmicHitRemoval: true
+         ShouldRunCosmicRecoOption: true
+         ShouldRunNeutrinoRecoOption: true
+         ShouldRunSlicing: true
+         ShouldRunStitching: false
+	 ...
+    }
 
-You can then make your own fcl file to change the Pandora steering to be whatever you want. To do this, :code:`#include` the standard reco2 fcl file to sort out everything else. Then you can set the commands of :code:`physics.producers.pandora` to be true or false, for example:
+So this command shows you how Pandora is being steered from the standard reco2 fcl of SBND. It is possible there will be multiple pandora based results, which can cover many different use cases. That is, there will likely be a single main Pandora config, which will include a link to the XML config with :code:`ConfigFile`, but also many consumers of Pandora that take the result from Pandora and use that for various other purposes.
+
+You can then make your own fcl file to change the Pandora steering to be whatever you want. To do this, :code:`#include` the standard reco2 fcl file to sort out everything else. Then you can set the commands of :code:`physics.producers.pandora` (or equivalent) to be true or false, for example:
 
 .. code-block::
 
